@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4T4 Brunch House – Drinks Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1117;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6030;
+    --cream: #f5ead8;
+    --text: #d4c4a0;
+  }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+  }
+
+  /* Outer border */
+  .border-outer {
+    border: 1.5px solid var(--gold-dim);
+    padding: 40px 50px;
+    position: relative;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+    font-size: 22px;
+    line-height: 1;
+  }
+  .corner.tl { top: -2px; left: -2px; }
+  .corner.tr { top: -2px; right: -2px; transform: scaleX(-1); }
+  .corner.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .corner.br { bottom: -2px; right: -2px; transform: scale(-1); }
+
+  /* Inner border */
+  .border-inner {
+    border: 0.5px solid var(--gold-dim);
+    padding: 32px 40px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .logo-ring {
+    width: 80px;
+    height: 80px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    position: relative;
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .logo-fraction {
+    font-size: 11px;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-dim);
+    letter-spacing: 2px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: var(--gold-dim);
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--gold-dim);
+  }
+  .divider span { font-size: 14px; }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 28px; }
+
+  /* Section */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--gold-dim);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .section-price-note {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--gold-dim);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .section-price-note .price-tag {
+    font-size: 12px;
+    color: var(--gold-light);
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+    border-bottom: 0.5px solid rgba(122, 96, 48, 0.2);
+  }
+
+  .item:last-child { border-bottom: none; }
+
+  .item-name {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+  }
+
+  .item-desc {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--gold-dim);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .item-price {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--gold-light);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .item-price.updated {
+    color: var(--gold-light);
+  }
+
+  .item-left { flex: 1; }
+
+  /* Specials */
+  .special-item {
+    padding: 6px 0;
+    border-bottom: 0.5px solid rgba(122, 96, 48, 0.2);
+  }
+  .special-item:last-child { border-bottom: none; }
+  .special-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .special-desc {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--gold-dim);
+    line-height: 1.4;
+  }
+
+  /* Juice list */
+  .juice-list {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--gold-dim);
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+  }
+
+  /* Add-ons */
+  .addon-list { display: flex; flex-direction: column; gap: 4px; }
+  .addon-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text);
+    border-bottom: 0.5px solid rgba(122, 96, 48, 0.15);
+    padding: 3px 0;
+  }
+  .addon-row:last-child { border-bottom: none; }
+
+  /* Allergen note */
+  .allergen {
+    text-align: center;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--gold-dim);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 0.5px solid var(--gold-dim);
+  }
+
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .border-outer { padding: 24px 18px; }
+    .border-inner { padding: 20px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="border-outer">
+    <span class="corner tl">❧</span>
+    <span class="corner tr">❧</span>
+    <span class="corner bl">❧</span>
+    <span class="corner br">❧</span>
+
+    <div class="border-inner">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-ring">
+          <span class="logo-text">4<span class="logo-fraction">T</span>4</span>
+        </div>
+        <h1>Brunch House</h1>
+        <p class="subtitle">drinks menu</p>
+      </div>
+
+      <div class="divider"><span>✦</span></div>
+
+      <!-- 3-column grid -->
+      <div class="grid">
+
+        <!-- Column 1: Classic Drinks -->
+        <div class="col">
+          <div>
+            <div class="section-title">Drinks</div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Espresso</div></div>
+              <div class="item-price">£2.20 / £2.70</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Americano</div></div>
+              <div class="item-price">£2.90</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Latte</div></div>
+              <div class="item-price">£3.70</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Flat White</div></div>
+              <div class="item-price">£3.60</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Mocha</div></div>
+              <div class="item-price">£4.20</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Hot Chocolate</div></div>
+              <div class="item-price">£3.90</div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Spanish Latte</div></div>
+              <div class="item-price">£4.50</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-price-note">
+              <span>Fresh Juices</span>
+              <span class="price-tag">£5.50</span>
+            </div>
+            <div class="juice-list">
+              Orange · Strawberry<br>
+              Mango · Carrot · Apple<br>
+              Lemon & Mint
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: 4T4 Specials -->
+        <div class="col">
+          <div>
+            <div class="section-price-note">
+              <span>4T4 Specials</span>
+              <span class="price-tag">£5.90</span>
+            </div>
+            <div class="special-item">
+              <div class="special-name">
+                <span>Sunrise Orange</span>
+              </div>
+              <div class="special-desc">Orange and Carrot</div>
+            </div>
+            <div class="special-item">
+              <div class="special-name">
+                <span>Green Detox</span>
+              </div>
+              <div class="special-desc">Kale, Apple, Lemon and Cucumber</div>
+            </div>
+            <div class="special-item">
+              <div class="special-name">
+                <span>Berry Blast</span>
+              </div>
+              <div class="special-desc">Strawberry, Blueberry, Banana Hazelnut</div>
+            </div>
+            <div class="special-item">
+              <div class="special-name">
+                <span>Tropical Twist</span>
+              </div>
+              <div class="special-desc">Pineapple, Mango, Coconut Water</div>
+            </div>
+            <div class="special-item">
+              <div class="special-name">
+                <span>Lemon Ginger Zing</span>
+              </div>
+              <div class="special-desc">Lemon, Ginger, Honey and Mint</div>
+            </div>
+          </div>
+
+          <div class="allergen">
+            If you have any food allergies or intolerances, please let us know so we can help you choose.<br><br>
+            Unfortunately, as food allergens are present in our kitchen, we cannot guarantee any menu items will be completely free from a particular allergen.
+          </div>
+        </div>
+
+        <!-- Column 3: Tea, Add-ons, Iced -->
+        <div class="col">
+          <div>
+            <div class="section-price-note">
+              <span>Tea</span>
+              <span class="price-tag">£3.00</span>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">English Breakfast</div></div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Chai (Karak)</div></div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Green Tea</div></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title">Add-Ons</div>
+            <div class="addon-list">
+              <div class="addon-row"><span>Extra Shot</span><span style="color:var(--gold-light);font-family:'Cinzel',serif;font-size:12px;">£0.70</span></div>
+              <div class="addon-row"><span>Alt Milk – Oat, Almond, Coconut</span><span style="color:var(--gold-light);font-family:'Cinzel',serif;font-size:12px;">£0.60</span></div>
+              <div class="addon-row"><span>Syrup – Caramel, Vanilla, Hazel</span><span style="color:var(--gold-light);font-family:'Cinzel',serif;font-size:12px;">£0.60</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-price-note">
+              <span>Iced Drinks</span>
+              <span class="price-tag">£4.20</span>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Peach</div></div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Iced Latte</div></div>
+            </div>
+            <div class="item">
+              <div class="item-left"><div class="item-name">Frappuccino</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end grid -->
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
